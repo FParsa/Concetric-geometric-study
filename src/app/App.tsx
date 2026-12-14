@@ -1,15 +1,18 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
 export default function App() {
   const [time, setTime] = useState(0);
+  // Respect the OS "reduce motion" setting: render a still frame instead of animating.
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const interval = setInterval(() => {
       setTime((t) => t + 0.016);
     }, 16);
     return () => clearInterval(interval);
-  }, []);
+  }, [prefersReducedMotion]);
 
   // Concentric circular motion with symmetry
   const getRhythmicMotion = (index: number, total: number) => {
